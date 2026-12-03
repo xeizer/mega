@@ -126,6 +126,7 @@ legend{margin-top:0}
 .galeri{padding-top:0;scroll-margin-top:1.5rem}
 .galeri h2{text-align:center}
 .kisi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kisi a:last-child:nth-child(odd){grid-column:1/-1}
 .kisi img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 100%;border-radius:4px;background:#e8d5d0}
 .besar-foto{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#1c0309;color:#fff;overflow:hidden}
 .geser{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-4px}
