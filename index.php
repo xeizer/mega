@@ -18,7 +18,7 @@ $alamat = implode(', ', $cfg['alamat']);
 $peta = $cfg['link_peta'] ?: 'https://www.google.com/maps/search/?' . http_build_query(['api' => 1, 'query' => $alamat . ', Pontianak']);
 $kal = 'https://calendar.google.com/calendar/render?' . http_build_query([
     'action' => 'TEMPLATE', 'text' => 'Pernikahan ' . $lengkap, 'location' => $alamat, 'ctz' => $cfg['zona'],
-    'dates' => $cfg['jam'] ? date('Ymd\THis', $waktu) . '/' . date('Ymd\THis', $waktu + 4 * 3600)
+    'dates' => $cfg['jam'] ? date('Ymd\THis', $waktu) . '/' . date('Ymd\THis', strtotime($cfg['tanggal'] . ' ' . $cfg['jam_selesai']))
                            : date('Ymd', $waktu) . '/' . date('Ymd', strtotime('+1 day', $waktu)),
 ]);
 try {
@@ -86,7 +86,10 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
         <h2>Waktu</h2>
         <p class="angka"><?= date('j', $waktu) ?></p>
         <p class="besar"><?= e("$hari, $tgl") ?></p>
-        <?php if ($cfg['jam_teks']): ?><p><?= e($cfg['jam_teks']) ?></p><?php endif ?>
+        <dl class="susunan">
+          <?php foreach ($cfg['susunan'] as $acara => $ket): ?><div><dt><?= e($acara) ?></dt><dd><?= e($ket) ?></dd></div>
+          <?php endforeach ?>
+        </dl>
         <a class="tombol garis" href="<?= e($kal) ?>" target="_blank" rel="noopener">Simpan ke kalender</a>
       </div>
       <div id="tempat">
