@@ -13,8 +13,10 @@ function db(): PDO
 {
     static $db;
     if ($db) return $db;
+    $dir = __DIR__ . '/data';
+    if (!is_dir($dir) && !@mkdir($dir, 0755) && !is_dir($dir)) throw new PDOException('Folder data tidak ada dan tidak bisa dibuat.');
     // Awalan ".ht" membuat Apache menolak file ini diunduh dari browser.
-    $db = new PDO('sqlite:' . __DIR__ . '/data/.ht.ucapan.sqlite');
+    $db = new PDO('sqlite:' . $dir . '/.ht.ucapan.sqlite');
     $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
     $db->exec('PRAGMA busy_timeout = 5000');

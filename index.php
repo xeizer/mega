@@ -13,8 +13,14 @@ $kal = 'https://calendar.google.com/calendar/render?' . http_build_query([
     'dates' => $cfg['jam'] ? date('Ymd\THis', $waktu) . '/' . date('Ymd\THis', $waktu + 4 * 3600)
                            : date('Ymd', $waktu) . '/' . date('Ymd', strtotime('+1 day', $waktu)),
 ]);
-$daftar = ambil_ucapan();
-$n = jumlah();
+try {
+    $daftar = ambil_ucapan();
+    $n = jumlah();
+} catch (PDOException $x) { // undangan tetap tampil walau database bermasalah
+    error_log((string) $x);
+    $daftar = ['html' => '', 'lagi' => false, 'terakhir' => 0];
+    $n = ['total' => 0, 'hadir' => 0];
+}
 $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
 ?>
 <!doctype html>

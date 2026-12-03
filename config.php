@@ -1,8 +1,8 @@
 <?php
 // Semua isi undangan diatur di sini. Bagian yang dikosongkan ('') tidak ditampilkan.
 return [
-    'nama_1'    => 'Mega',
-    'nama_2'    => 'Bayu',
+    'nama_1'    => 'Mega Kumala Sari',
+    'nama_2'    => 'Bayu Mustakim',
     'tanggal'   => '2026-12-20',
     'jam'       => '',            // contoh: '09:00'
     'jam_teks'  => '',            // contoh: '09.00 WIB sampai selesai'
