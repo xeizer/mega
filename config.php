@@ -1,8 +1,12 @@
 <?php
 // Semua isi undangan diatur di sini. Bagian yang dikosongkan ('') tidak ditampilkan.
 return [
-    'nama_1'    => 'Mega Kumala Sari',
-    'nama_2'    => 'Bayu Mustakim',
+    'nama_1'    => 'Mega',
+    'nama_2'    => 'Bayu',
+    'lengkap_1' => 'Mega Kumala Sari',
+    'lengkap_2' => 'Bayu Mustakim',
+    // Kosongkan untuk memakai foto pertama (urut nama) di assets/images.
+    'foto_sampul' => '',          // contoh: 'assets/images/foto.jpg'
     'tanggal'   => '2026-12-20',
     'jam'       => '',            // contoh: '09:00'
     'jam_teks'  => '',            // contoh: '09.00 WIB sampai selesai'

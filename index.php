@@ -6,10 +6,18 @@ $hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][(int) date('w
 $tgl = tanggal_id($waktu);
 $tamu = is_string($_GET['to'] ?? null) ? mb_substr(trim($_GET['to']), 0, 60) : '';
 $pasangan = $cfg['nama_1'] . ' & ' . $cfg['nama_2'];
+$lengkap = $cfg['lengkap_1'] . ' & ' . $cfg['lengkap_2'];
+$foto = $cfg['foto_sampul'];
+if ($foto === '') {
+    $ada = preg_grep('/^[^.].*\.(jpe?g|png|webp)$/i', @scandir(__DIR__ . '/assets/images') ?: []);
+    $foto = $ada ? 'assets/images/' . reset($ada) : '';
+}
+if ($foto !== '' && !is_file(__DIR__ . '/' . $foto)) $foto = '';
+$foto_url = $foto === '' ? '' : implode('/', array_map('rawurlencode', explode('/', $foto))) . '?v=' . filemtime(__DIR__ . '/' . $foto);
 $alamat = implode(', ', $cfg['alamat']);
 $peta = $cfg['link_peta'] ?: 'https://www.google.com/maps/search/?' . http_build_query(['api' => 1, 'query' => $alamat . ', Pontianak']);
 $kal = 'https://calendar.google.com/calendar/render?' . http_build_query([
-    'action' => 'TEMPLATE', 'text' => 'Pernikahan ' . $pasangan, 'location' => $alamat, 'ctz' => $cfg['zona'],
+    'action' => 'TEMPLATE', 'text' => 'Pernikahan ' . $lengkap, 'location' => $alamat, 'ctz' => $cfg['zona'],
     'dates' => $cfg['jam'] ? date('Ymd\THis', $waktu) . '/' . date('Ymd\THis', $waktu + 4 * 3600)
                            : date('Ymd', $waktu) . '/' . date('Ymd', strtotime('+1 day', $waktu)),
 ]);
@@ -28,9 +36,9 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Undangan Pernikahan <?= e($pasangan) ?></title>
+<title>Undangan Pernikahan <?= e($lengkap) ?></title>
 <meta name="description" content="<?= e("$hari, $tgl. $alamat") ?>">
-<meta property="og:title" content="Undangan Pernikahan <?= e($pasangan) ?>">
+<meta property="og:title" content="Undangan Pernikahan <?= e($lengkap) ?>">
 <meta property="og:description" content="<?= e("$hari, $tgl") ?>">
 <meta name="theme-color" content="#4a0d1b">
 <script>document.documentElement.classList.add('js', 'tertutup')</script>
@@ -39,12 +47,13 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
 <link rel="stylesheet" href="<?= $v('assets/style.css') ?>">
 </head>
 <body>
-<div class="sampul" id="sampul" role="dialog" aria-modal="true" aria-label="Sampul undangan">
+<div class="sampul<?= $foto_url ? ' berfoto' : '' ?>" id="sampul" role="dialog" aria-modal="true" aria-label="Sampul undangan">
+  <?php if ($foto_url): ?><img class="foto" src="<?= e($foto_url) ?>" alt="Foto <?= e($lengkap) ?>"><?php endif ?>
   <div class="songket atas" aria-hidden="true"></div>
   <div class="sampul-isi">
     <p>Undangan Pernikahan</p>
     <p class="nama-besar"><?= e($cfg['nama_1']) ?> <i>&amp;</i> <?= e($cfg['nama_2']) ?></p>
-    <p class="kepada">Kepada Yth.<br>Bapak/Ibu/Saudara/i<strong><?= e($tamu ?: 'Tamu Undangan') ?></strong></p>
+    <p class="kepada">Kepada Yth. <br>Bapak/Ibu/Saudara/i<strong><?= e($tamu ?: 'Tamu Undangan') ?></strong></p>
     <button class="tombol emas" id="buka" type="button">Buka undangan</button>
   </div>
   <div class="songket" aria-hidden="true"></div>
@@ -64,6 +73,7 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
   <section class="terang">
     <div class="wadah tengah">
       <p class="salam">Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu di hari pernikahan kami.</p>
+      <p class="lengkap"><?= e($cfg['lengkap_1']) ?><i>&amp;</i><?= e($cfg['lengkap_2']) ?></p>
       <div class="hitung" id="hitung" data-waktu="<?= date('c', $waktu) ?>" data-akhir="<?= date('c', strtotime('+1 day', strtotime($cfg['tanggal']))) ?>">
         <div><b data-s="hari">–</b>hari</div><div><b data-s="jam">–</b>jam</div><div><b data-s="menit">–</b>menit</div><div><b data-s="detik">–</b>detik</div>
       </div>

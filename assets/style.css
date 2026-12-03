@@ -101,10 +101,22 @@ legend{margin-top:0}
 .musik{position:fixed;z-index:5;right:max(1rem,calc(50% - 240px + 1rem));bottom:calc(80px + env(safe-area-inset-bottom));width:48px;height:48px;padding:0;border:1px solid var(--emas);border-radius:50%;background:var(--tua);color:var(--emas);display:grid;place-items:center;cursor:pointer}
 .musik svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 .musik[aria-pressed=true] .coret{display:none}
+.lengkap{font:400 2.1rem/1.25 var(--judul);color:var(--maron);margin-bottom:3rem}
+.lengkap i{display:block;font:400 2.2rem/1 var(--tulis);color:#9a6a2c}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.sampul.berfoto{overflow:hidden auto}
+.berfoto>.songket,.berfoto>.sampul-isi{position:relative;z-index:1}
+.berfoto>.songket.atas{background-color:#3b0815b3}
+.berfoto>.sampul-isi{margin-top:auto;padding-top:7rem;padding-bottom:1.5rem;background:linear-gradient(transparent,#3b0815d9 35%,#3b0815)}
+.berfoto>.songket:last-child{background-color:var(--tua)}
+.berfoto .nama-besar{font-size:clamp(2.6rem,13vw,3.8rem);margin:.1em 0 .3em}
+.berfoto .nama-besar i{display:inline}
+.berfoto .kepada{line-height:1.4}
 .nav{position:fixed;bottom:0;left:50%;z-index:5;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--tua);border-top:1px solid #96495a;padding-bottom:env(safe-area-inset-bottom)}
 .nav a{min-height:63px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#e6cdc8;text-decoration:none;font-size:.8125rem;line-height:1.2}
 .nav a:active,.nav a[aria-current]{color:var(--emas)}
 .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .nav :focus-visible{outline-offset:-4px}
 @media(max-height:640px){.sampul .songket{height:44px;background-size:29px 44px}.sampul .nama-besar{font-size:3.3rem}.sampul-isi{padding-block:1rem}}
+@media(max-height:640px){.sampul.berfoto .nama-besar{font-size:2.4rem;margin:0 0 .1em}.berfoto>.sampul-isi{padding-top:3.5rem;padding-bottom:.6rem;font-size:.9375rem}.berfoto p{margin-bottom:.4rem}.berfoto .kepada br{display:none}.berfoto .kepada strong{font-size:1.25rem;margin:.1rem 0 .5rem}.berfoto .foto{height:75%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
