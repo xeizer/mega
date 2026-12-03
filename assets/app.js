@@ -98,6 +98,44 @@ $('halaman').addEventListener('click', async ev => {
   $('halaman').inert = false;
 });
 
+// Galeri: ketuk untuk memperbesar, geser untuk pindah foto
+const besar = $('besar');
+if (besar) {
+  const geser = $('geser'), foto = [...geser.children];
+  let no = 0;
+  const muat = () => {
+    for (const i of [no, no - 1, no + 1]) if (foto[i]?.dataset.src) { foto[i].src = foto[i].dataset.src; delete foto[i].dataset.src; }
+    $('nomor').textContent = `${no + 1} dari ${foto.length}`;
+    $('sebelum').hidden = no === 0;
+    $('sesudah').hidden = no === foto.length - 1;
+  };
+  const ke = (i, halus) => {
+    if (i < 0 || i >= foto.length) return;
+    no = i; muat();
+    geser.scrollTo({ left: i * geser.clientWidth, behavior: halus && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
+  };
+  document.querySelector('.kisi').addEventListener('click', ev => {
+    const a = ev.target.closest('a');
+    if (!a) return;
+    ev.preventDefault();
+    document.documentElement.style.overflow = 'hidden';
+    besar.showModal();
+    ke(+a.dataset.no);
+  });
+  let jeda;
+  geser.addEventListener('scroll', () => {
+    clearTimeout(jeda);
+    jeda = setTimeout(() => { const i = Math.round(geser.scrollLeft / geser.clientWidth); if (i !== no && besar.open) { no = i; muat(); } }, 120);
+  });
+  $('sebelum').addEventListener('click', () => ke(no - 1, true));
+  $('sesudah').addEventListener('click', () => ke(no + 1, true));
+  $('tutup').addEventListener('click', () => besar.close());
+  besar.addEventListener('keydown', ev => {
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') { ev.preventDefault(); ke(no + (ev.key === 'ArrowRight' ? 1 : -1), true); }
+  });
+  besar.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+}
+
 // Tandai bagian yang sedang dilihat
 const menu = [...document.querySelectorAll('.nav a')];
 const pantau = new IntersectionObserver(isi => {

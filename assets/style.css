@@ -123,7 +123,20 @@ legend{margin-top:0}
 .halaman a{border:1px solid #a98087;background:#fff}
 .halaman a[aria-current]{background:#5c1022;border-color:#5c1022;color:#fff}
 #daftar-ucapan{scroll-margin-top:1.5rem}
-.nav{position:fixed;bottom:0;left:50%;z-index:5;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--tua);border-top:1px solid #96495a;padding-bottom:env(safe-area-inset-bottom)}
+.galeri{padding-top:0;scroll-margin-top:1.5rem}
+.galeri h2{text-align:center}
+.kisi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kisi img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 100%;border-radius:4px;background:#e8d5d0}
+.besar-foto{border:0;padding:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:#1c0309;color:#fff;overflow:hidden}
+.geser{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline-offset:-4px}
+.geser::-webkit-scrollbar{display:none}
+.geser img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
+.besar-foto p{position:absolute;top:1rem;left:1.2rem;margin:0;text-shadow:0 0 6px #000}
+.besar-foto button{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:#1c0309b3;color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+#tutup{top:.6rem;right:.6rem;font-size:1.1rem}
+#sebelum{left:.4rem;top:calc(50% - 24px)}
+#sesudah{right:.4rem;top:calc(50% - 24px)}
+.nav{position:fixed;bottom:0;left:50%;z-index:5;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--tua);border-top:1px solid #96495a;padding-bottom:env(safe-area-inset-bottom)}
 .nav a{min-height:63px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#e6cdc8;text-decoration:none;font-size:.8125rem;line-height:1.2}
 .nav a:active,.nav a[aria-current]{color:var(--emas)}
 .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}

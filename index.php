@@ -14,6 +14,15 @@ if ($foto === '') {
 }
 if ($foto !== '' && !is_file(__DIR__ . '/' . $foto)) $foto = '';
 $foto_url = $foto === '' ? '' : implode('/', array_map('rawurlencode', explode('/', $foto))) . '?v=' . filemtime(__DIR__ . '/' . $foto);
+// Foto galeri: NN.jpg (besar) dan NN-kecil.jpg (pratinjau, boleh tidak ada).
+$galeri = [];
+foreach (glob(__DIR__ . '/assets/galeri-web/*.jpg') ?: [] as $f) {
+    if (str_ends_with($f, '-kecil.jpg')) continue;
+    $besar = 'assets/galeri-web/' . basename($f);
+    $kecil = substr($besar, 0, -4) . '-kecil.jpg';
+    $versi = fn(string $g) => implode('/', array_map('rawurlencode', explode('/', $g))) . '?v=' . filemtime(__DIR__ . '/' . $g);
+    $galeri[] = ['besar' => $versi($besar), 'kecil' => $versi(is_file(__DIR__ . '/' . $kecil) ? $kecil : $besar)];
+}
 $alamat = implode(', ', $cfg['alamat']);
 $peta = $cfg['link_peta'] ?: 'https://www.google.com/maps/search/?' . http_build_query(['api' => 1, 'query' => $alamat . ', Pontianak']);
 $kal = 'https://calendar.google.com/calendar/render?' . http_build_query([
@@ -79,6 +88,27 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
       </div>
     </div>
   </section>
+
+  <?php if ($galeri): ?>
+  <section class="terang galeri" id="galeri">
+    <div class="wadah">
+      <h2>Galeri</h2>
+      <div class="kisi">
+        <?php foreach ($galeri as $i => $g): ?><a href="<?= e($g['besar']) ?>" data-no="<?= $i ?>"><img src="<?= e($g['kecil']) ?>" alt="Foto <?= $i + 1 ?>" loading="lazy"></a>
+        <?php endforeach ?>
+      </div>
+    </div>
+  </section>
+  <dialog class="besar-foto" id="besar" aria-label="Foto galeri">
+    <div class="geser" id="geser" tabindex="0">
+      <?php foreach ($galeri as $i => $g): ?><img data-src="<?= e($g['besar']) ?>" alt="Foto <?= $i + 1 ?>"><?php endforeach ?>
+    </div>
+    <p id="nomor" aria-live="polite"></p>
+    <button type="button" id="sebelum" aria-label="Foto sebelumnya">‹</button>
+    <button type="button" id="sesudah" aria-label="Foto berikutnya">›</button>
+    <button type="button" id="tutup" aria-label="Tutup">✕</button>
+  </dialog>
+  <?php endif ?>
 
   <section class="acara">
     <div class="wadah dua">
@@ -148,6 +178,7 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
   <?php endif ?>
   <nav class="nav" aria-label="Bagian undangan">
     <a href="#awal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>Awal</a>
+    <?php if ($galeri): ?><a href="#galeri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="8.8" r="1.3"/></svg>Galeri</a><?php endif ?>
     <a href="#waktu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Waktu</a>
     <a href="#tempat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Tempat</a>
     <a href="#ucapan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Ucapan</a>

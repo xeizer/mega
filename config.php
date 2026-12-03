@@ -6,7 +6,7 @@ return [
     'lengkap_1' => 'Mega Kumala Sari',
     'lengkap_2' => 'Bayu Mustakim',
     // Kosongkan untuk memakai foto pertama (urut nama) di assets/images.
-    'foto_sampul' => 'assets/images/latar-web.jpg',          // contoh: 'assets/images/foto.jpg'
+    'foto_sampul' => 'assets/images/sungai-web.jpg',          // contoh: 'assets/images/foto.jpg'
     'tanggal'   => '2026-12-20',
     'jam'       => '09:00',       // mulai: dipakai hitung mundur dan kalender
     'jam_selesai' => '15:00',     // selesai: dipakai kalender
