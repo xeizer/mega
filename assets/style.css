@@ -137,7 +137,7 @@ legend{margin-top:0}
 #tutup{top:.6rem;right:.6rem;font-size:1.1rem}
 #sebelum{left:.4rem;top:calc(50% - 24px)}
 #sesudah{right:.4rem;top:calc(50% - 24px)}
-.rekening{padding-bottom:0;text-align:center}
+.rekening{padding-top:0;text-align:center}
 .kartu-bank{background:#fff;border:1px solid #d9bdb9;border-radius:8px;padding:1.5rem 1.25rem;margin-top:1rem}
 .kartu-bank img{display:block;height:44px;max-width:100%;object-fit:contain;margin:0 auto 1rem}
 .kartu-bank p{margin:0 0 .8rem}
