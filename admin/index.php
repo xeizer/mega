@@ -12,7 +12,7 @@ const LAMA_KUNCI = 900;     // 15 menit
 const LAMA_DIAM = 1800;     // keluar otomatis setelah 30 menit diam
 
 function isian(string $k): string { $v = $_POST[$k] ?? ''; return is_string($v) ? trim($v) : ''; }
-function pesan(string $t, bool $galat = false): never { $_SESSION['admin_pesan'] = [$t, $galat]; header('Location: ./', true, 303); exit; }
+function pesan(string $t, bool $galat = false): never { $_SESSION['admin_pesan'] = [$t, $galat]; $h = (int) isian('hal'); header('Location: ' . ($h > 1 ? 'index.php?hal=' . $h : './'), true, 303); exit; }
 
 function hash_pin(): string
 {
@@ -87,7 +87,7 @@ try {
     $n = ['total' => 0, 'hadir' => 0];
     $standar = false;
     if ($masuk) {
-        $baris = db()->query('SELECT * FROM ucapan ORDER BY id DESC')->fetchAll();
+        ['baris' => $baris, 'hal' => $hal, 'akhir' => $akhir] = halaman($_GET['hal'] ?? 1, 20);
         $n = jumlah();
         $standar = password_verify(PIN_AWAL, hash_pin());
     }
@@ -143,13 +143,14 @@ $csrf = '<input type="hidden" name="csrf" value="' . e($_SESSION['csrf']) . '">'
     <details>
       <summary>Hapus</summary>
       <form method="post">
-        <?= $csrf ?><input type="hidden" name="aksi" value="hapus"><input type="hidden" name="id" value="<?= (int) $u['id'] ?>">
+        <?= $csrf ?><input type="hidden" name="aksi" value="hapus"><input type="hidden" name="hal" value="<?= $hal ?>"><input type="hidden" name="id" value="<?= (int) $u['id'] ?>">
         <p>Ucapan dari <?= e($u['nama']) ?> akan dihapus permanen.</p>
         <button class="bahaya">Ya, hapus</button>
       </form>
     </details>
   </article>
   <?php endforeach ?>
+  <nav class="halaman" aria-label="Halaman ucapan"><?= navigasi($hal, $akhir) ?></nav>
   <form method="post" class="keluar"><?= $csrf ?><input type="hidden" name="aksi" value="keluar"><button class="polos">Keluar</button></form>
 <?php endif ?>
 </main>

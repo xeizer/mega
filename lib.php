@@ -31,16 +31,38 @@ function db(): PDO
     return $db;
 }
 
-function ambil_ucapan(int $sebelum = PHP_INT_MAX): array
+function halaman(mixed $hal, int $per = PER_HALAMAN): array
 {
-    $q = db()->prepare('SELECT * FROM ucapan WHERE id < ? ORDER BY id DESC LIMIT ' . (PER_HALAMAN + 1));
-    $q->bindValue(1, $sebelum, PDO::PARAM_INT);
+    $akhir = max(1, (int) ceil((int) db()->query('SELECT COUNT(*) FROM ucapan')->fetchColumn() / $per));
+    $hal = min($akhir, max(1, is_string($hal) || is_int($hal) ? (int) $hal : 1));
+    $q = db()->prepare('SELECT * FROM ucapan ORDER BY id DESC LIMIT ? OFFSET ?');
+    $q->bindValue(1, $per, PDO::PARAM_INT);
+    $q->bindValue(2, ($hal - 1) * $per, PDO::PARAM_INT);
     $q->execute();
-    $baris = $q->fetchAll();
-    $lagi = count($baris) > PER_HALAMAN;
-    $baris = array_slice($baris, 0, PER_HALAMAN);
-    return ['html' => implode('', array_map('kartu', $baris)), 'lagi' => $lagi,
-            'terakhir' => $baris ? (int) end($baris)['id'] : 0];
+    return ['baris' => $q->fetchAll(), 'hal' => $hal, 'akhir' => $akhir];
+}
+
+// Nomor halaman: pertama, terakhir, dan tetangga halaman sekarang.
+function navigasi(int $hal, int $akhir, array $param = [], string $jangkar = ''): string
+{
+    if ($akhir < 2) return '';
+    $url = fn(int $h) => e('?' . http_build_query($param + ['hal' => $h]) . $jangkar);
+    $tautan = fn(int $h, string $isi, string $label) => '<a href="' . $url($h) . '" data-hal="' . $h . '" aria-label="' . $label . '"'
+        . ($h === $hal && $isi === (string) $h ? ' aria-current="page"' : '') . '>' . $isi . '</a>';
+    $html = $hal > 1 ? $tautan($hal - 1, '‹', 'Halaman sebelumnya') : '';
+    $lalu = 0;
+    foreach (array_unique([1, ...range(max(1, $hal - 1), min($akhir, $hal + 1)), $akhir]) as $h) {
+        if ($h - $lalu > 1) $html .= '<span>…</span>';
+        $html .= $tautan($h, (string) $h, 'Halaman ' . $h);
+        $lalu = $h;
+    }
+    return $html . ($hal < $akhir ? $tautan($hal + 1, '›', 'Halaman berikutnya') : '');
+}
+
+function ambil_ucapan(mixed $hal = 1, array $param = []): array
+{
+    $h = halaman($hal);
+    return ['html' => implode('', array_map('kartu', $h['baris'])), 'nav' => navigasi($h['hal'], $h['akhir'], $param, '#daftar-ucapan')];
 }
 
 function jumlah(): array

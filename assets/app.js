@@ -25,6 +25,13 @@ if (musik) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) musik.pause(); else if (mauMusik) putar(); });
 }
 
+// Muat ulang di halaman ucapan tertentu: lewati sampul
+if (location.hash === '#daftar-ucapan') {
+  document.documentElement.classList.remove('tertutup');
+  $('isi').inert = false;
+  $('sampul').inert = true;
+}
+
 // Hitung mundur
 const hitung = $('hitung');
 const target = Date.parse(hitung.dataset.waktu), akhir = Date.parse(hitung.dataset.akhir);
@@ -56,6 +63,13 @@ async function minta(url, opsi) {
   if (!r.ok) throw new Error(d.galat);
   return d;
 }
+function api(hal) {
+  const q = new URLSearchParams();
+  if (hal) q.set('hal', hal);
+  if ($('halaman').dataset.to) q.set('to', $('halaman').dataset.to);
+  return 'api.php?' + q;
+}
+function tampil(d) { $('daftar').innerHTML = d.html; $('halaman').innerHTML = d.nav; $('galat-hal').textContent = ''; }
 function kabar(teks, galat = false) { $('info').textContent = teks; $('info').classList.toggle('galat', galat); }
 
 $('form').addEventListener('submit', async ev => {
@@ -63,8 +77,8 @@ $('form').addEventListener('submit', async ev => {
   const f = ev.currentTarget, tombol = f.querySelector('[type=submit]');
   tombol.disabled = true; kabar('Mengirim…');
   try {
-    const d = await minta('api.php', { method: 'POST', body: new FormData(f) });
-    $('daftar').insertAdjacentHTML('afterbegin', d.html);
+    const d = await minta(api(), { method: 'POST', body: new FormData(f) });
+    tampil(d);
     $('n-total').textContent = d.jumlah.total; $('n-hadir').textContent = d.jumlah.hadir;
     $('kosong').hidden = true;
     f.reset(); kabar('Ucapan terkirim. Terima kasih!');
@@ -72,14 +86,16 @@ $('form').addEventListener('submit', async ev => {
   tombol.disabled = false;
 });
 
-$('lagi').addEventListener('click', async ev => {
-  const t = ev.currentTarget; t.disabled = true;
+$('halaman').addEventListener('click', async ev => {
+  const a = ev.target.closest('a');
+  if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  ev.preventDefault();
+  $('halaman').inert = true;
   try {
-    const d = await minta('api.php?sebelum=' + t.dataset.sebelum);
-    $('daftar').insertAdjacentHTML('beforeend', d.html);
-    t.dataset.sebelum = d.terakhir; t.hidden = !d.lagi;
-  } catch (x) { t.textContent = x.message; }
-  t.disabled = false;
+    tampil(await minta(api(a.dataset.hal)));
+    $('daftar-ucapan').scrollIntoView();
+  } catch (x) { $('galat-hal').textContent = x.message; }
+  $('halaman').inert = false;
 });
 
 // Tandai bagian yang sedang dilihat

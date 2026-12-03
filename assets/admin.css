@@ -18,3 +18,10 @@ article ul{list-style:none;margin:0;padding:0}
 .kartu time,.status{font-size:.875rem;color:#7a5059}
 .keluar{margin-top:2rem}
 :focus-visible{outline:3px solid #7d1b33;outline-offset:2px}
+
+.halaman{display:flex;justify-content:center;gap:3px}
+.halaman a,.halaman span{flex:1 1 0;min-width:0;max-width:44px;height:44px;display:grid;place-items:center;border-radius:4px;color:#5c1022;text-decoration:none}
+.halaman span{flex:0 0 12px}
+.halaman a{border:1px solid #a98087;background:#fff}
+.halaman a[aria-current]{background:#5c1022;border-color:#5c1022;color:#fff}
+.halaman{margin:1.5rem 0}

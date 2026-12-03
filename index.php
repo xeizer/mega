@@ -22,11 +22,11 @@ $kal = 'https://calendar.google.com/calendar/render?' . http_build_query([
                            : date('Ymd', $waktu) . '/' . date('Ymd', strtotime('+1 day', $waktu)),
 ]);
 try {
-    $daftar = ambil_ucapan();
+    $daftar = ambil_ucapan($_GET['hal'] ?? 1, $tamu !== '' ? ['to' => $tamu] : []);
     $n = jumlah();
 } catch (PDOException $x) { // undangan tetap tampil walau database bermasalah
     error_log((string) $x);
-    $daftar = ['html' => '', 'lagi' => false, 'terakhir' => 0];
+    $daftar = ['html' => '', 'nav' => ''];
     $n = ['total' => 0, 'hadir' => 0];
 }
 $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
@@ -125,11 +125,12 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
           <p class="info" id="info" role="status"></p>
         </form>
       </div>
-      <div>
+      <div id="daftar-ucapan">
         <p class="jumlah"><b id="n-total"><?= $n['total'] ?></b> ucapan, <b id="n-hadir"><?= $n['hadir'] ?></b> akan hadir</p>
         <p id="kosong" <?= $n['total'] ? 'hidden' : '' ?>>Belum ada ucapan. Jadilah yang pertama.</p>
         <ul id="daftar"><?= $daftar['html'] ?></ul>
-        <button class="tombol garis gelap" id="lagi" type="button" data-sebelum="<?= $daftar['terakhir'] ?>" <?= $daftar['lagi'] ? '' : 'hidden' ?>>Tampilkan lebih banyak</button>
+        <nav class="halaman" id="halaman" aria-label="Halaman ucapan" data-to="<?= e($tamu) ?>"><?= $daftar['nav'] ?></nav>
+        <p class="info galat" id="galat-hal" role="status"></p>
       </div>
     </div>
   </section>
