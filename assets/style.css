@@ -123,7 +123,7 @@ legend{margin-top:0}
 .halaman a{border:1px solid #a98087;background:#fff}
 .halaman a[aria-current]{background:#5c1022;border-color:#5c1022;color:#fff}
 #daftar-ucapan{scroll-margin-top:1.5rem}
-.galeri{padding-top:0;scroll-margin-top:1.5rem}
+.galeri{padding-bottom:0}
 .galeri h2{text-align:center}
 .kisi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .kisi a:last-child:nth-child(odd){grid-column:1/-1}
