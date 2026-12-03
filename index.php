@@ -110,23 +110,6 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
   </dialog>
   <?php endif ?>
 
-  <?php if ($cfg['rekening']): ?>
-  <section class="terang rekening" id="rekening">
-    <div class="wadah">
-      <h2>Kirim hadiah</h2>
-      <p>Doa restu Anda sudah sangat berarti. Jika ingin mengirim hadiah, Anda bisa lewat rekening berikut.</p>
-      <?php foreach ($cfg['rekening'] as $r): ?>
-      <div class="kartu-bank">
-        <img src="<?= e($r['logo']) ?>" alt="<?= e($r['bank']) ?>" loading="lazy">
-        <p class="nomor"><?= e($r['nomor']) ?></p>
-        <?php if ($r['atas_nama']): ?><p>a.n. <?= e($r['atas_nama']) ?></p><?php endif ?>
-        <button class="tombol maron salin" type="button" data-teks="<?= e($r['nomor']) ?>" data-selesai="Nomor disalin" aria-label="Salin nomor rekening <?= e($r['bank']) ?>">Salin nomor</button>
-      </div>
-      <?php endforeach ?>
-    </div>
-  </section>
-  <?php endif ?>
-
   <section class="acara">
     <div class="wadah dua">
       <div id="waktu">
@@ -147,6 +130,23 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
       </div>
     </div>
   </section>
+
+  <?php if ($cfg['rekening']): ?>
+  <section class="terang rekening" id="rekening">
+    <div class="wadah">
+      <h2>Kirim hadiah</h2>
+      <p>Doa restu Anda sudah sangat berarti. Jika ingin mengirim hadiah, Anda bisa lewat rekening berikut.</p>
+      <?php foreach ($cfg['rekening'] as $r): ?>
+      <div class="kartu-bank">
+        <img src="<?= e($r['logo']) ?>" alt="<?= e($r['bank']) ?>" loading="lazy">
+        <p class="nomor"><?= e($r['nomor']) ?></p>
+        <?php if ($r['atas_nama']): ?><p>a.n. <?= e($r['atas_nama']) ?></p><?php endif ?>
+        <button class="tombol maron salin" type="button" data-teks="<?= e($r['nomor']) ?>" data-selesai="Nomor disalin" aria-label="Salin nomor rekening <?= e($r['bank']) ?>">Salin nomor</button>
+      </div>
+      <?php endforeach ?>
+    </div>
+  </section>
+  <?php endif ?>
 
   <section class="terang" id="ucapan">
     <div class="wadah ucapan">
