@@ -138,11 +138,12 @@ legend{margin-top:0}
 #sebelum{left:.4rem;top:calc(50% - 24px)}
 #sesudah{right:.4rem;top:calc(50% - 24px)}
 .rekening{padding-top:0;text-align:center}
-.kartu-bank{background:#fff;border:1px solid #d9bdb9;border-radius:8px;padding:1.5rem 1.25rem;margin-top:1rem}
-.kartu-bank img{display:block;height:44px;max-width:100%;object-fit:contain;margin:0 auto 1rem}
-.kartu-bank p{margin:0 0 .8rem}
-.kartu-bank .nomor{font-size:1.6rem;font-weight:700;line-height:1.2;letter-spacing:.06em;color:var(--maron);font-variant-numeric:tabular-nums}
-.kartu-bank .tombol{width:100%}
+.dua-bank{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1.5rem}
+.kartu-bank{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #d9bdb9;border-radius:8px;padding:1.2rem .6rem .6rem}
+.kartu-bank img{display:block;width:100%;height:40px;object-fit:contain;margin:0 0 .9rem}
+.kartu-bank p{margin:0 0 .9rem;font-size:.9375rem;line-height:1.35}
+.kartu-bank .nomor{margin-bottom:.4rem;font-size:clamp(1.05rem,5.2vw,1.35rem);font-weight:700;line-height:1.2;white-space:nowrap;color:var(--maron);font-variant-numeric:tabular-nums}
+.kartu-bank .tombol{width:100%;margin-top:auto;padding:.7rem .2rem;font-size:.9375rem}
 .nav{position:fixed;bottom:0;left:50%;z-index:5;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--tua);border-top:1px solid #96495a;padding-bottom:env(safe-area-inset-bottom)}
 .nav a{min-height:63px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#e6cdc8;text-decoration:none;font-size:.8125rem;line-height:1.2}
 .nav a:active,.nav a[aria-current]{color:var(--emas)}

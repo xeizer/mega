@@ -170,6 +170,7 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
     <div class="wadah">
       <h2>Kirim hadiah</h2>
       <p>Doa restu Anda sudah sangat berarti. Jika ingin mengirim hadiah, Anda bisa lewat rekening berikut.</p>
+      <div class="dua-bank">
       <?php foreach ($cfg['rekening'] as $r): ?>
       <div class="kartu-bank">
         <img src="<?= e($r['logo']) ?>" alt="<?= e($r['bank']) ?>" loading="lazy">
@@ -178,6 +179,7 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
         <button class="tombol maron salin" type="button" data-teks="<?= e($r['nomor']) ?>" data-selesai="Nomor disalin" aria-label="Salin nomor rekening <?= e($r['bank']) ?>">Salin nomor</button>
       </div>
       <?php endforeach ?>
+      </div>
     </div>
   </section>
   <?php endif ?>
