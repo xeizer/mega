@@ -3,7 +3,8 @@ $cfg = require __DIR__ . '/config.php';
 date_default_timezone_set($cfg['zona']);
 const PER_HALAMAN = 10;
 
-session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax', 'secure' => ($_SERVER['HTTPS'] ?? 'off') !== 'off']);
+ini_set('session.use_strict_mode', '1');
 session_start();
 $_SESSION['csrf'] ??= bin2hex(random_bytes(16));
 
