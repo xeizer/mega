@@ -103,11 +103,12 @@ legend{margin-top:0}
 .musik[aria-pressed=true] .coret{display:none}
 .lengkap{font:400 2.1rem/1.25 var(--judul);color:var(--maron);margin-bottom:3rem}
 .lengkap i{display:block;font:400 2.2rem/1 var(--tulis);color:#9a6a2c}
-.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .sampul.berfoto{overflow:hidden auto}
 .berfoto>.songket,.berfoto>.sampul-isi{position:relative;z-index:1}
 .berfoto>.songket.atas{background-color:#3b0815b3}
-.berfoto>.sampul-isi{margin-top:auto;padding-top:7rem;padding-bottom:1.5rem;background:linear-gradient(transparent,#3b0815d9 35%,#3b0815)}
+.berfoto>.sampul-isi{flex:1;display:flex;flex-direction:column;padding:1.2rem 1.25rem;background:linear-gradient(#3b0815d9,#3b0815c7 42%,transparent 58%)}
+.berfoto .tombol{margin-top:auto!important;flex:none}
 .berfoto>.songket:last-child{background-color:var(--tua)}
 .berfoto .nama-besar{font-size:clamp(2.6rem,13vw,3.8rem);margin:.1em 0 .3em}
 .berfoto .nama-besar i{display:inline}
@@ -118,5 +119,5 @@ legend{margin-top:0}
 .nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .nav :focus-visible{outline-offset:-4px}
 @media(max-height:640px){.sampul .songket{height:44px;background-size:29px 44px}.sampul .nama-besar{font-size:3.3rem}.sampul-isi{padding-block:1rem}}
-@media(max-height:640px){.sampul.berfoto .nama-besar{font-size:2.4rem;margin:0 0 .1em}.berfoto>.sampul-isi{padding-top:3.5rem;padding-bottom:.6rem;font-size:.9375rem}.berfoto p{margin-bottom:.4rem}.berfoto .kepada br{display:none}.berfoto .kepada strong{font-size:1.25rem;margin:.1rem 0 .5rem}.berfoto .foto{height:75%}}
+@media(max-height:640px){.sampul.berfoto .nama-besar{font-size:2.4rem;margin:0 0 .1em}.berfoto>.sampul-isi{padding-block:.6rem;font-size:.9375rem}.berfoto p{margin-bottom:.4rem}.berfoto .kepada br{display:none}.berfoto .kepada strong{font-size:1.25rem;margin:.1rem 0 .5rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
