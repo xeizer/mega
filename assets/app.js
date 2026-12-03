@@ -48,12 +48,17 @@ function detak() {
 const jam = setInterval(detak, 1000);
 detak();
 
-// Salin alamat
-$('salin').addEventListener('click', async ev => {
-  const t = ev.currentTarget;
-  try { await navigator.clipboard.writeText(t.dataset.teks); t.textContent = 'Alamat disalin'; }
-  catch { prompt('Salin alamat ini:', t.dataset.teks); }
-});
+// Salin alamat dan nomor rekening
+for (const t of document.querySelectorAll('.salin')) {
+  const awal = t.textContent;
+  t.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(t.dataset.teks);
+      t.textContent = t.dataset.selesai;
+      setTimeout(() => { t.textContent = awal; }, 2500);
+    } catch { prompt('Salin teks ini:', t.dataset.teks); }
+  });
+}
 
 // Ucapan
 async function minta(url, opsi) {

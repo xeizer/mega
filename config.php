@@ -18,5 +18,9 @@ return [
     'alamat'    => ['Jl Khatulistiwa Gg Teluk Betung 1', 'Jalur 6, RT 002/RW 020', 'Siantan Hilir'],
     // Titik lokasi di Google Maps.
     'link_peta' => 'https://maps.app.goo.gl/nKp9T6D73RUA6hPQA',
+    'rekening'  => [              // 'atas_nama' kosong = tidak ditampilkan
+        ['bank' => 'Bank Kalbar (BPD)', 'logo' => 'assets/bank/kalbar.png', 'nomor' => '1025320294', 'atas_nama' => 'Mega Kumala Sari'],
+        ['bank' => 'BCA', 'logo' => 'assets/bank/bca.png', 'nomor' => '8855634941', 'atas_nama' => 'Bayu Mustakim'],
+    ],
     'musik'     => 'assets/musik.wav', // kosongkan bila tidak ingin musik
 ];
