@@ -1,0 +1,138 @@
+<?php
+require __DIR__ . '/lib.php';
+header('Cache-Control: no-store');
+$waktu = strtotime($cfg['tanggal'] . ' ' . ($cfg['jam'] ?: '00:00'));
+$hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][(int) date('w', $waktu)];
+$tgl = tanggal_id($waktu);
+$tamu = is_string($_GET['to'] ?? null) ? mb_substr(trim($_GET['to']), 0, 60) : '';
+$pasangan = $cfg['nama_1'] . ' & ' . $cfg['nama_2'];
+$alamat = implode(', ', $cfg['alamat']);
+$peta = $cfg['link_peta'] ?: 'https://www.google.com/maps/search/?' . http_build_query(['api' => 1, 'query' => $alamat . ', Pontianak']);
+$kal = 'https://calendar.google.com/calendar/render?' . http_build_query([
+    'action' => 'TEMPLATE', 'text' => 'Pernikahan ' . $pasangan, 'location' => $alamat, 'ctz' => $cfg['zona'],
+    'dates' => $cfg['jam'] ? date('Ymd\THis', $waktu) . '/' . date('Ymd\THis', $waktu + 4 * 3600)
+                           : date('Ymd', $waktu) . '/' . date('Ymd', strtotime('+1 day', $waktu)),
+]);
+$daftar = ambil_ucapan();
+$n = jumlah();
+$v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
+?>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undangan Pernikahan <?= e($pasangan) ?></title>
+<meta name="description" content="<?= e("$hari, $tgl. $alamat") ?>">
+<meta property="og:title" content="Undangan Pernikahan <?= e($pasangan) ?>">
+<meta property="og:description" content="<?= e("$hari, $tgl") ?>">
+<meta name="theme-color" content="#4a0d1b">
+<script>document.documentElement.classList.add('js', 'tertutup')</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Italianno&family=Mulish:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="<?= $v('assets/style.css') ?>">
+</head>
+<body>
+<div class="sampul" id="sampul" role="dialog" aria-modal="true" aria-label="Sampul undangan">
+  <div class="songket atas" aria-hidden="true"></div>
+  <div class="sampul-isi">
+    <p>Undangan Pernikahan</p>
+    <p class="nama-besar"><?= e($cfg['nama_1']) ?> <i>&amp;</i> <?= e($cfg['nama_2']) ?></p>
+    <p class="kepada">Kepada Yth.<br>Bapak/Ibu/Saudara/i<strong><?= e($tamu ?: 'Tamu Undangan') ?></strong></p>
+    <button class="tombol emas" id="buka" type="button">Buka undangan</button>
+  </div>
+  <div class="songket" aria-hidden="true"></div>
+</div>
+
+<main id="isi">
+  <header class="pembuka" id="awal">
+    <div class="songket atas" aria-hidden="true"></div>
+    <div class="pembuka-isi">
+      <p>Kami akan menikah</p>
+      <h1><span><?= e($cfg['nama_1']) ?></span><i>&amp;</i><span><?= e($cfg['nama_2']) ?></span></h1>
+      <p class="tanggal"><?= e("$hari, $tgl") ?></p>
+    </div>
+    <div class="songket" aria-hidden="true"></div>
+  </header>
+
+  <section class="terang">
+    <div class="wadah tengah">
+      <p class="salam">Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu di hari pernikahan kami.</p>
+      <div class="hitung" id="hitung" data-waktu="<?= date('c', $waktu) ?>" data-akhir="<?= date('c', strtotime('+1 day', strtotime($cfg['tanggal']))) ?>">
+        <div><b data-s="hari">–</b>hari</div><div><b data-s="jam">–</b>jam</div><div><b data-s="menit">–</b>menit</div><div><b data-s="detik">–</b>detik</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="acara">
+    <div class="wadah dua">
+      <div id="waktu">
+        <h2>Waktu</h2>
+        <p class="angka"><?= date('j', $waktu) ?></p>
+        <p class="besar"><?= e("$hari, $tgl") ?></p>
+        <?php if ($cfg['jam_teks']): ?><p><?= e($cfg['jam_teks']) ?></p><?php endif ?>
+        <a class="tombol garis" href="<?= e($kal) ?>" target="_blank" rel="noopener">Simpan ke kalender</a>
+      </div>
+      <div id="tempat">
+        <h2>Tempat</h2>
+        <address><?= implode('<br>', array_map('e', $cfg['alamat'])) ?></address>
+        <a class="tombol garis" href="<?= e($peta) ?>" target="_blank" rel="noopener">Buka di Google Maps</a>
+        <button class="tombol teks" id="salin" type="button" data-teks="<?= e($alamat) ?>">Salin alamat</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="terang" id="ucapan">
+    <div class="wadah ucapan">
+      <div>
+        <h2>Ucapan &amp; doa</h2>
+        <p>Tuliskan ucapan untuk <?= e($cfg['nama_1']) ?> dan <?= e($cfg['nama_2']) ?>, sekaligus kabari kami apakah Anda bisa hadir.</p>
+        <form id="form" action="api.php" method="post">
+          <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+          <div class="jebakan" aria-hidden="true"><input name="situs" tabindex="-1" autocomplete="off"></div>
+          <label for="nama">Nama</label>
+          <input id="nama" name="nama" maxlength="60" required autocomplete="name" value="<?= e($tamu) ?>">
+          <fieldset>
+            <legend>Kehadiran</legend>
+            <div class="pilihan">
+              <label><input type="radio" name="kehadiran" value="hadir" required><span>Hadir</span></label>
+              <label><input type="radio" name="kehadiran" value="tidak"><span>Tidak hadir</span></label>
+              <label><input type="radio" name="kehadiran" value="ragu"><span>Belum pasti</span></label>
+            </div>
+          </fieldset>
+          <label for="pesan">Ucapan</label>
+          <textarea id="pesan" name="pesan" rows="4" maxlength="500" required></textarea>
+          <button class="tombol maron" type="submit">Kirim ucapan</button>
+          <p class="info" id="info" role="status"></p>
+        </form>
+      </div>
+      <div>
+        <p class="jumlah"><b id="n-total"><?= $n['total'] ?></b> ucapan, <b id="n-hadir"><?= $n['hadir'] ?></b> akan hadir</p>
+        <p id="kosong" <?= $n['total'] ? 'hidden' : '' ?>>Belum ada ucapan. Jadilah yang pertama.</p>
+        <ul id="daftar"><?= $daftar['html'] ?></ul>
+        <button class="tombol garis gelap" id="lagi" type="button" data-sebelum="<?= $daftar['terakhir'] ?>" <?= $daftar['lagi'] ? '' : 'hidden' ?>>Tampilkan lebih banyak</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="songket atas" aria-hidden="true"></div>
+    <p>Kehadiran dan doa restu Anda sangat berarti bagi kami. Terima kasih.</p>
+    <p class="nama-besar"><?= e($cfg['nama_1']) ?> <i>&amp;</i> <?= e($cfg['nama_2']) ?></p>
+  </footer>
+  <?php if ($cfg['musik']): ?>
+  <audio id="musik" src="<?= e($cfg['musik']) ?>" loop preload="none"></audio>
+  <button class="musik" id="tombol-musik" type="button" aria-pressed="false" aria-label="Musik latar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="coret" d="M3 3l18 18"/></svg>
+  </button>
+  <?php endif ?>
+  <nav class="nav" aria-label="Bagian undangan">
+    <a href="#awal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>Awal</a>
+    <a href="#waktu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Waktu</a>
+    <a href="#tempat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Tempat</a>
+    <a href="#ucapan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>Ucapan</a>
+  </nav>
+</main>
+<script src="<?= $v('assets/app.js') ?>"></script>
+</body>
+</html>

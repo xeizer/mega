@@ -1,0 +1,64 @@
+<?php
+$cfg = require __DIR__ . '/config.php';
+date_default_timezone_set($cfg['zona']);
+const PER_HALAMAN = 10;
+
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
+session_start();
+$_SESSION['csrf'] ??= bin2hex(random_bytes(16));
+
+function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
+
+function db(): PDO
+{
+    static $db;
+    if ($db) return $db;
+    // Awalan ".ht" membuat Apache menolak file ini diunduh dari browser.
+    $db = new PDO('sqlite:' . __DIR__ . '/data/.ht.ucapan.sqlite');
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    $db->exec('PRAGMA busy_timeout = 5000');
+    $db->exec("CREATE TABLE IF NOT EXISTS ucapan (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nama TEXT NOT NULL,
+        kehadiran TEXT NOT NULL CHECK (kehadiran IN ('hadir','tidak','ragu')),
+        pesan TEXT NOT NULL,
+        dibuat INTEGER NOT NULL
+    )");
+    return $db;
+}
+
+function ambil_ucapan(int $sebelum = PHP_INT_MAX): array
+{
+    $q = db()->prepare('SELECT * FROM ucapan WHERE id < ? ORDER BY id DESC LIMIT ' . (PER_HALAMAN + 1));
+    $q->bindValue(1, $sebelum, PDO::PARAM_INT);
+    $q->execute();
+    $baris = $q->fetchAll();
+    $lagi = count($baris) > PER_HALAMAN;
+    $baris = array_slice($baris, 0, PER_HALAMAN);
+    return ['html' => implode('', array_map('kartu', $baris)), 'lagi' => $lagi,
+            'terakhir' => $baris ? (int) end($baris)['id'] : 0];
+}
+
+function jumlah(): array
+{
+    $r = ['total' => 0, 'hadir' => 0];
+    foreach (db()->query('SELECT kehadiran, COUNT(*) n FROM ucapan GROUP BY kehadiran') as $b) {
+        $r['total'] += (int) $b['n'];
+        if ($b['kehadiran'] === 'hadir') $r['hadir'] = (int) $b['n'];
+    }
+    return $r;
+}
+
+function tanggal_id(int $t): string
+{
+    $bulan = [1 => 'Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    return date('j', $t) . ' ' . $bulan[(int) date('n', $t)] . ' ' . date('Y', $t);
+}
+
+function kartu(array $u): string
+{
+    $label = ['hadir' => 'Akan hadir', 'tidak' => 'Tidak bisa hadir', 'ragu' => 'Belum pasti'][$u['kehadiran']];
+    return '<li class="kartu"><div class="kartu-atas"><strong>' . e($u['nama']) . '</strong><span class="status ' . $u['kehadiran'] . '">' . $label
+        . '</span></div><p>' . nl2br(e($u['pesan'])) . '</p><time>' . tanggal_id((int) $u['dibuat']) . ', ' . date('H.i', (int) $u['dibuat']) . '</time></li>';
+}

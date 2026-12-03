@@ -1,0 +1,110 @@
+:root{--maron:#5c1022;--tua:#3b0815;--muda:#7d1b33;--emas:#e0b878;--kertas:#fbf3ee;--tinta:#34131b;--redup:#7a5059;
+--judul:Marcellus,Georgia,serif;--tulis:Italianno,"Brush Script MT",cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html.tertutup{overflow:hidden}
+body{margin:0;background:var(--tua);color:var(--kertas);font:1.0625rem/1.65 Mulish,system-ui,sans-serif;overflow-wrap:anywhere}
+p{margin:0 0 1rem}
+h1,h2{font-family:var(--judul);font-weight:400;line-height:1.1;margin:0}
+h2{font-size:clamp(2rem,5vw,2.8rem);margin-bottom:1rem;text-wrap:balance}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
+.terang :focus-visible{outline-color:var(--muda)}
+[hidden]{display:none!important}
+
+/* Motif pucuk rebung, terinspirasi kain songket Melayu */
+.songket{flex:none;height:72px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='72' fill='none' stroke='%23e0b878'%3E%3Cpath d='M0 70 24 8l24 62M8 70l16-42 16 42M16 70l8-22 8 22' stroke-width='1.3'/%3E%3Cpath d='M24 54l3 6-3 6-3-6zM0 14l5 9-5 9-5-9zM48 14l5 9-5 9-5-9z' fill='%23e0b878' stroke='none'/%3E%3Cpath d='M0 71h48' stroke-width='2'/%3E%3C/svg%3E") center bottom/48px 72px repeat-x}
+.songket.atas{transform:scaleY(-1)}
+
+.sampul,.pembuka{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;text-align:center;background:radial-gradient(ellipse at 50% 45%,var(--muda),var(--maron) 45%,var(--tua))}
+.sampul{display:none}
+.js .sampul{display:flex;position:fixed;inset:0;z-index:9;overflow:auto;transition:transform .9s cubic-bezier(.7,0,.2,1),visibility .9s}
+.js:not(.tertutup) .sampul{transform:translateY(-100%);visibility:hidden}
+.sampul-isi,.pembuka-isi{padding:2rem 1.25rem}
+.nama-besar{font:400 clamp(2.5rem,10vw,4.5rem)/1.15 var(--judul);margin:.5rem 0 1.5rem}
+.nama-besar i,h1 i{font-family:var(--tulis);font-style:normal;color:var(--emas)}
+.kepada strong{display:block;font:400 1.6rem/1.3 var(--judul);color:var(--emas);margin-top:.5rem}
+h1{font-size:clamp(4.2rem,17vw,10rem);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .25em;margin:.15em 0 .25em}
+h1 i{font-size:.8em;line-height:1}
+.tanggal{font:400 1.45rem/1.3 var(--judul);color:var(--emas)}
+
+.tombol{display:inline-block;border:1px solid transparent;border-radius:4px;padding:.75rem 1.4rem;min-height:48px;font:700 1rem/1.4 Mulish,system-ui,sans-serif;text-decoration:none;cursor:pointer;color:inherit;background:none;transition:background .2s,color .2s}
+.emas{background:var(--emas);color:var(--tua)}.emas:hover{background:#f0cf99}
+.maron{background:var(--maron);color:#fff}.maron:hover{background:var(--muda)}
+.maron:disabled{opacity:.6;cursor:wait}
+.garis{border-color:var(--emas)}.garis:hover{background:var(--emas);color:var(--tua)}
+.garis.gelap{border-color:var(--maron)}.garis.gelap:hover{background:var(--maron);color:#fff}
+.teks{text-decoration:underline;text-underline-offset:4px}
+
+section{padding:clamp(4rem,10vw,7rem) 1.25rem}
+.terang{background:var(--kertas);color:var(--tinta)}
+.wadah{max-width:1040px;margin:auto}
+.tengah{text-align:center}
+.salam{font:400 clamp(1.4rem,3.6vw,2.1rem)/1.45 var(--judul);max-width:27em;margin:0 auto 3rem;text-wrap:balance;color:var(--maron)}
+.hitung{display:grid;grid-template-columns:repeat(4,1fr);max-width:580px;margin:auto;border-block:1px solid #d9bdb9;padding:1.2rem 0}
+.hitung div+div{border-left:1px solid #d9bdb9}
+.hitung b{display:block;font:400 clamp(2rem,8vw,3.5rem)/1.1 var(--judul);color:var(--maron);font-variant-numeric:tabular-nums}
+.hitung.selesai{display:block;font:400 1.6rem/1.4 var(--judul);color:var(--maron)}
+.acara{background:var(--maron)}
+.dua,.ucapan{display:grid;gap:3.5rem}
+.angka{font:400 clamp(7rem,20vw,11rem)/.95 var(--judul);color:var(--emas);margin:0 0 .5rem}
+.besar,address{font:400 1.45rem/1.5 var(--judul);margin-bottom:1.5rem}
+.dua .tombol{margin:0 .5rem .5rem 0}
+
+form>label,legend{display:block;font-weight:700;margin:1.2rem 0 .4rem;padding:0}
+form>input,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #a98087;border-radius:4px;padding:.75rem}
+textarea{resize:vertical;display:block;margin-bottom:1.2rem}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.pilihan{display:flex;flex-wrap:wrap;gap:.5rem}
+.pilihan label{position:relative;cursor:pointer}
+.pilihan input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pilihan span{display:block;border:1px solid #a98087;border-radius:4px;padding:.6rem .9rem;background:#fff}
+.pilihan input:checked+span{background:var(--maron);border-color:var(--maron);color:#fff}
+.pilihan input:focus-visible+span{outline:3px solid var(--muda);outline-offset:3px}
+.jebakan{position:absolute;left:-9999px}
+.info{margin:.8rem 0 0;min-height:1.65em;font-weight:600;color:#25613d}.info.galat{color:#b3142f}
+.jumlah{font-family:var(--judul);font-size:1.25rem;border-bottom:1px solid #d9bdb9;padding-bottom:.8rem}
+.jumlah b{font-weight:400;color:var(--muda)}
+#daftar{list-style:none;margin:0 0 1.5rem;padding:0}
+.kartu{border-bottom:1px solid #e8d5d0;padding:1.1rem 0}
+.kartu-atas{display:flex;flex-wrap:wrap;gap:.2rem .8rem;justify-content:space-between;align-items:baseline}
+.kartu p{margin:.35rem 0}
+.kartu time,.status{font-size:.875rem;color:var(--redup)}
+.status.hadir{color:#25613d;font-weight:700}
+footer{text-align:center;background:linear-gradient(var(--maron),var(--tua))}
+footer p{padding:0 1.25rem}footer>p:nth-child(2){margin-top:4rem}footer .nama-besar{padding-bottom:4rem;margin-bottom:0}
+
+/* Mobile lebih dulu: layar lebar tetap memakai satu kolom selebar HP */
+html{scroll-padding-top:0;-webkit-text-size-adjust:100%}
+body{background:#26040c;-webkit-tap-highlight-color:transparent}
+main,.js .sampul{width:100%;max-width:480px;margin-inline:auto}
+main{position:relative;overflow-x:clip;background:var(--maron);padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+.js .sampul{min-height:0;height:100vh;height:100dvh}
+.sampul .nama-besar{font-size:clamp(3.8rem,19vw,5.8rem);line-height:1;margin:.4em 0 .5em}
+.sampul .nama-besar i,h1 i{display:block;font-size:.65em;line-height:1}
+h1{display:block;font-size:clamp(4.4rem,23vw,7rem);line-height:1}
+h2{font-size:2.1rem}
+.salam{font-size:1.5rem}
+section{padding:4rem 1.5rem;scroll-margin-top:0}
+.hitung b{font-size:clamp(2rem,10vw,2.9rem)}
+.dua>div{text-align:center}
+.dua>div+div{border-top:1px solid #96495a;padding-top:3rem}
+.angka{font-size:9rem}
+.dua .tombol,form .tombol,#lagi,.sampul .tombol{width:100%;text-align:center;margin:0}
+.dua .teks{margin-top:.5rem}
+form>input,textarea{font-size:1rem;min-height:50px}
+.pilihan{display:grid;grid-template-columns:repeat(3,1fr)}
+.pilihan label{display:flex}
+.pilihan span{width:100%;min-height:50px;display:grid;place-items:center;text-align:center;line-height:1.2;font-size:.9375rem;padding:.4rem .2rem}
+#waktu,#tempat{scroll-margin-top:2rem}
+fieldset{margin-top:1.2rem}
+legend{margin-top:0}
+.musik{position:fixed;z-index:5;right:max(1rem,calc(50% - 240px + 1rem));bottom:calc(80px + env(safe-area-inset-bottom));width:48px;height:48px;padding:0;border:1px solid var(--emas);border-radius:50%;background:var(--tua);color:var(--emas);display:grid;place-items:center;cursor:pointer}
+.musik svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.musik[aria-pressed=true] .coret{display:none}
+.nav{position:fixed;bottom:0;left:50%;z-index:5;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--tua);border-top:1px solid #96495a;padding-bottom:env(safe-area-inset-bottom)}
+.nav a{min-height:63px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#e6cdc8;text-decoration:none;font-size:.8125rem;line-height:1.2}
+.nav a:active,.nav a[aria-current]{color:var(--emas)}
+.nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav :focus-visible{outline-offset:-4px}
+@media(max-height:640px){.sampul .songket{height:44px;background-size:29px 44px}.sampul .nama-besar{font-size:3.3rem}.sampul-isi{padding-block:1rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
