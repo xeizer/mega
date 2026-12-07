@@ -16,7 +16,7 @@ return [
     'jam_selesai' => '15:00',     // selesai: dipakai kalender
     'susunan'   => [              // nama acara => keterangan jam
         'Akad nikah' => 'Pukul 09.00 WIB',
-        'Tasyakuran' => 'Pukul 11.00–15.00 WIB',
+        "Walimatul 'Urs" => 'Pukul 11.00–15.00 WIB',
     ],
     'zona'      => 'Asia/Pontianak',
     'alamat'    => ['Jl Khatulistiwa Gg Teluk Betung 1', 'Jalur 6, RT 002/RW 020', 'Siantan Hilir'],
