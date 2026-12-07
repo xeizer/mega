@@ -4,7 +4,17 @@ header('Cache-Control: no-store');
 $waktu = strtotime($cfg['tanggal'] . ' ' . ($cfg['jam'] ?: '00:00'));
 $hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][(int) date('w', $waktu)];
 $tgl = tanggal_id($waktu);
-$tamu = is_string($_GET['to'] ?? null) ? mb_substr(trim($_GET['to']), 0, 60) : '';
+// Alamat dasar situs, supaya file tetap ketemu di alamat seperti /Bapak-Adi-Wijaya
+$root = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/') . '/';
+$u = fn(string $p) => $root . $p;
+// Nama tamu: ?to=Nama, atau dari alamat /Nama-Tamu (tanda hubung = spasi)
+$tamu = is_string($_GET['to'] ?? null) ? $_GET['to'] : '';
+if ($tamu === '') {
+    $jalur = rawurldecode((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH));
+    if (str_starts_with($jalur, $root)) $jalur = substr($jalur, strlen($root));
+    if ($jalur !== 'index.php') $tamu = str_replace(['-', '_', '+'], ' ', trim($jalur, '/'));
+}
+$tamu = mb_check_encoding($tamu, 'UTF-8') ? mb_substr(trim(preg_replace('/\s+/u', ' ', $tamu)), 0, 60) : '';
 $pasangan = $cfg['nama_1'] . ' & ' . $cfg['nama_2'];
 $lengkap = $cfg['lengkap_1'] . ' & ' . $cfg['lengkap_2'];
 $foto = $cfg['foto_sampul'];
@@ -38,7 +48,7 @@ try {
     $daftar = ['html' => '', 'nav' => ''];
     $n = ['total' => 0, 'hadir' => 0];
 }
-$v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
+$v = fn(string $f) => $root . $f . '?v=' . filemtime(__DIR__ . '/' . $f);
 ?>
 <!doctype html>
 <html lang="id">
@@ -57,7 +67,7 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
 </head>
 <body>
 <div class="sampul<?= $foto_url ? ' berfoto' : '' ?>" id="sampul" role="dialog" aria-modal="true" aria-label="Sampul undangan">
-  <?php if ($foto_url): ?><img class="foto" src="<?= e($foto_url) ?>" alt="Foto <?= e($lengkap) ?>"><?php endif ?>
+  <?php if ($foto_url): ?><img class="foto" src="<?= e($u($foto_url)) ?>" alt="Foto <?= e($lengkap) ?>"><?php endif ?>
   <div class="songket atas" aria-hidden="true"></div>
   <div class="sampul-isi">
     <p>Undangan Pernikahan</p>
@@ -115,14 +125,14 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
     <div class="wadah">
       <h2>Galeri</h2>
       <div class="kisi">
-        <?php foreach ($galeri as $i => $g): ?><a href="<?= e($g['besar']) ?>" data-no="<?= $i ?>"><img src="<?= e($g['kecil']) ?>" alt="Foto <?= $i + 1 ?>" loading="lazy"></a>
+        <?php foreach ($galeri as $i => $g): ?><a href="<?= e($u($g['besar'])) ?>" data-no="<?= $i ?>"><img src="<?= e($u($g['kecil'])) ?>" alt="Foto <?= $i + 1 ?>" loading="lazy"></a>
         <?php endforeach ?>
       </div>
     </div>
   </section>
   <dialog class="besar-foto" id="besar" aria-label="Foto galeri">
     <div class="geser" id="geser" tabindex="0">
-      <?php foreach ($galeri as $i => $g): ?><img data-src="<?= e($g['besar']) ?>" alt="Foto <?= $i + 1 ?>"><?php endforeach ?>
+      <?php foreach ($galeri as $i => $g): ?><img data-src="<?= e($u($g['besar'])) ?>" alt="Foto <?= $i + 1 ?>"><?php endforeach ?>
     </div>
     <p id="nomor" aria-live="polite"></p>
     <button type="button" id="sebelum" aria-label="Foto sebelumnya">‹</button>
@@ -136,7 +146,7 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
       <div>
         <h2>Ucapan &amp; doa</h2>
         <p>Tuliskan ucapan untuk <?= e($cfg['nama_1']) ?> dan <?= e($cfg['nama_2']) ?>, sekaligus kabari kami apakah Anda bisa hadir.</p>
-        <form id="form" action="api.php" method="post">
+        <form id="form" action="<?= e($u('api.php')) ?>" method="post">
           <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
           <div class="jebakan" aria-hidden="true"><input name="situs" tabindex="-1" autocomplete="off"></div>
           <label for="nama">Nama</label>
@@ -159,7 +169,7 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
         <p class="jumlah"><b id="n-total"><?= $n['total'] ?></b> ucapan, <b id="n-hadir"><?= $n['hadir'] ?></b> akan hadir</p>
         <p id="kosong" <?= $n['total'] ? 'hidden' : '' ?>>Belum ada ucapan. Jadilah yang pertama.</p>
         <ul id="daftar"><?= $daftar['html'] ?></ul>
-        <nav class="halaman" id="halaman" aria-label="Halaman ucapan" data-to="<?= e($tamu) ?>"><?= $daftar['nav'] ?></nav>
+        <nav class="halaman" id="halaman" aria-label="Halaman ucapan" data-to="<?= e($tamu) ?>" data-api="<?= e($u('api.php')) ?>"><?= $daftar['nav'] ?></nav>
         <p class="info galat" id="galat-hal" role="status"></p>
       </div>
     </div>
@@ -173,7 +183,7 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
       <div class="dua-bank">
       <?php foreach ($cfg['rekening'] as $r): ?>
       <div class="kartu-bank">
-        <img src="<?= e($r['logo']) ?>" alt="<?= e($r['bank']) ?>" loading="lazy">
+        <img src="<?= e($u($r['logo'])) ?>" alt="<?= e($r['bank']) ?>" loading="lazy">
         <p class="nomor"><?= e($r['nomor']) ?></p>
         <?php if ($r['atas_nama']): ?><p>a.n. <?= e($r['atas_nama']) ?></p><?php endif ?>
         <button class="tombol maron salin" type="button" data-teks="<?= e($r['nomor']) ?>" data-selesai="Nomor disalin" aria-label="Salin nomor rekening <?= e($r['bank']) ?>">Salin nomor</button>
@@ -190,7 +200,7 @@ $v = fn(string $f) => $f . '?v=' . filemtime(__DIR__ . '/' . $f);
     <p class="nama-besar"><?= e($cfg['nama_1']) ?> <i>&amp;</i> <?= e($cfg['nama_2']) ?></p>
   </footer>
   <?php if ($cfg['musik']): ?>
-  <audio id="musik" src="<?= e($cfg['musik']) ?>" loop preload="none"></audio>
+  <audio id="musik" src="<?= e($u($cfg['musik'])) ?>" loop preload="none"></audio>
   <button class="musik" id="tombol-musik" type="button" aria-pressed="false" aria-label="Musik latar">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="coret" d="M3 3l18 18"/></svg>
   </button>

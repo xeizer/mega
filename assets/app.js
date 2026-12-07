@@ -72,7 +72,7 @@ function api(hal) {
   const q = new URLSearchParams();
   if (hal) q.set('hal', hal);
   if ($('halaman').dataset.to) q.set('to', $('halaman').dataset.to);
-  return 'api.php?' + q;
+  return $('halaman').dataset.api + '?' + q;
 }
 function tampil(d) { $('daftar').innerHTML = d.html; $('halaman').innerHTML = d.nav; $('galat-hal').textContent = ''; }
 function kabar(teks, galat = false) { $('info').textContent = teks; $('info').classList.toggle('galat', galat); }
