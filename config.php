@@ -5,6 +5,10 @@ return [
     'nama_2'    => 'Bayu',
     'lengkap_1' => 'Mega Kumala Sari',
     'lengkap_2' => 'Bayu Mustakim',
+    'anak_1'    => 'Putri ketiga dari',
+    'ortu_1'    => 'Bapak Madsum & Ibu Rubiah',
+    'anak_2'    => 'Putra keempat dari',
+    'ortu_2'    => 'Bapak Hajiri (Alm.) & Ibu Hartati',
     // Kosongkan untuk memakai foto pertama (urut nama) di assets/images.
     'foto_sampul' => 'assets/images/latar-web.jpg',          // contoh: 'assets/images/foto.jpg'
     'tanggal'   => '2026-12-20',

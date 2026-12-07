@@ -92,7 +92,13 @@ $v = fn(string $f) => $root . $f . '?v=' . filemtime(__DIR__ . '/' . $f);
   <section class="terang">
     <div class="wadah tengah">
       <p class="salam">Dengan penuh sukacita, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu di hari pernikahan kami.</p>
-      <p class="lengkap"><?= e($cfg['lengkap_1']) ?><i>&amp;</i><?= e($cfg['lengkap_2']) ?></p>
+      <div class="mempelai">
+        <p class="lengkap"><?= e($cfg['lengkap_1']) ?></p>
+        <p class="ortu"><?= e($cfg['anak_1']) ?><br><strong><?= e($cfg['ortu_1']) ?></strong></p>
+        <p class="dan" aria-hidden="true">&amp;</p>
+        <p class="lengkap"><?= e($cfg['lengkap_2']) ?></p>
+        <p class="ortu"><?= e($cfg['anak_2']) ?><br><strong><?= e($cfg['ortu_2']) ?></strong></p>
+      </div>
       <div class="hitung" id="hitung" data-waktu="<?= date('c', $waktu) ?>" data-akhir="<?= date('c', strtotime('+1 day', strtotime($cfg['tanggal']))) ?>">
         <div><b data-s="hari">–</b>hari</div><div><b data-s="jam">–</b>jam</div><div><b data-s="menit">–</b>menit</div><div><b data-s="detik">–</b>detik</div>
       </div>
